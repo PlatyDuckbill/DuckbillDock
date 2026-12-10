@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DuckbillDock.Core/DuckbillDock.Core.csproj" />
+    <Project Path="src/DuckbillDock.Plugin/DuckbillDock.Plugin.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/GameDataProbe/GameDataProbe.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,21 @@
+<Project>
+  <Target Name="ValidateDalamudReference" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(DalamudLibPath)/Dalamud.dll')" Text="Set DALAMUD_HOME to a complete KR Dalamud API 15 reference directory. See scripts/enter-dev.ps1." />
+    <GetAssemblyIdentity AssemblyFiles="$(DalamudLibPath)/Dalamud.dll">
+      <Output TaskParameter="Assemblies" ItemName="DalamudReferenceIdentity" />
+    </GetAssemblyIdentity>
+    <PropertyGroup>
+      <DalamudReferenceVersion>@(DalamudReferenceIdentity->'%(Version)')</DalamudReferenceVersion>
+      <DalamudReferenceApi>$([System.Version]::Parse('$(DalamudReferenceVersion)').Major)</DalamudReferenceApi>
+    </PropertyGroup>
+    <Error Condition="'$(DalamudReferenceApi)' != '15'" Text="This project requires Dalamud API 15." />
+    <GetAssemblyIdentity AssemblyFiles="$(DalamudLibPath)/FFXIVClientStructs.dll">
+      <Output TaskParameter="Assemblies" ItemName="ClientStructsReferenceIdentity" />
+    </GetAssemblyIdentity>
+    <PropertyGroup>
+      <ClientStructsReferenceVersion>@(ClientStructsReferenceIdentity->'%(Version)')</ClientStructsReferenceVersion>
+    </PropertyGroup>
+    <!-- Higher references can compile locally yet fail to load on the other KR distribution. -->
+    <Error Condition="'$(DalamudReferenceVersion)' != '15.0.3.7' Or '$(ClientStructsReferenceVersion)' != '7.57.0.9386'" Text="Build with the pinned compile-only KR references (scripts/prepare-dalamud-reference.ps1). Higher assembly references cannot support both inspected distributions." />
+  </Target>
+</Project>

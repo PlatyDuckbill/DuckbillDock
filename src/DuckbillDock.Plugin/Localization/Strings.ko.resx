@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="ScaffoldDescription" xml:space="preserve">
+    <value>DuckbillDock 개발 골격입니다. 현재 빌드는 설정 화면만 제공합니다.</value>
+  </data>
+  <data name="PlannedFeatures" xml:space="preserve">
+    <value>구현 예정: 직접 실행 버튼, 바 구성과 마우스를 올리면 표시하기. 현재 단축 동작은 실행하지 않습니다.</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="Smoke" xml:space="preserve">
+    <value>스모크</value>
+  </data>
+  <data name="Pearl" xml:space="preserve">
+    <value>펄</value>
+  </data>
+  <data name="UnsupportedConfig" xml:space="preserve">
+    <value>설정 버전 {0}을 지원하지 않습니다. 저장된 설정을 덮어쓰지 않도록 읽기 전용으로 표시합니다.</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>설정을 저장하지 못했습니다. 다시 변경해 주세요.</value>
+  </data>
+</root>

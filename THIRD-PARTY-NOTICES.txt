@@ -1,0 +1,33 @@
+DuckbillDock source and dependency notices
+
+The build setup, theme and resource-verification patterns are adapted from
+PlatyDuckbill/DuckbillBattleTrace at 3ed1e15ea67625f0442109ac6ff81ab0504a8ca5
+and PlatyDuckbill/DuckbillTweak at 8ff4af0d91252b1ee5472012537667de389176b5.
+Source files, changes and asset provenance are listed in docs/SOURCES.md.
+These owner repositories have no declared project-wide license at those
+revisions. Their use here is authorized by the owner's request to bootstrap
+this sister project; this notice does not grant an additional license.
+There is no runtime dependency on any other Duckbill plugin or KamiToolKit.
+
+Build-only tools (not bundled as plugin runtime DLLs):
+Dalamud.NET.Sdk 15.0.0, MIT
+https://github.com/goatcorp/Dalamud.NET.Sdk
+Revision: 18377d560976f9b200094b19441710486537433d
+DalamudPackager 15.0.0, EUPL-1.2
+https://github.com/goatcorp/DalamudPackager
+Revision: 827d88dca94996aebfbcbd35cfb371f9813bb82f
+DotNet.ReproducibleBuilds 1.2.39, MIT
+https://github.com/dotnet/reproducible-builds
+Revision: 8714cf7b775ee8c13933c1e5bfbe1b9d1d9a9be4
+Package versions, source revisions and license expressions are taken from
+the installed package metadata. NuGet package content hashes are locked.
+
+The compile-only KR Dalamud reference archive is not redistributed.
+Its source revision and integrity hashes are in build/dalamud-reference.json.
+No game binaries, extracted game icons or official screenshots are bundled.
+
+The mascot is based on FINAL FANTASY XIV's Bitty Duckbill minion (오리부리).
+The approved plugin artwork was generated with OpenAI's built-in image tool,
+using the owner's DuckbillTweak/Fisher/Calendar icons as identity references.
+Original game character and official UI reference rights belong to SQUARE ENIX.
+This project is not affiliated with SQUARE ENIX.

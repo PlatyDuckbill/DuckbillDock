@@ -1,0 +1,25 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <AssemblyName>DuckbillDock</AssemblyName>
+    <RootNamespace>DuckbillDock.Plugin</RootNamespace>
+    <Version>0.1.0.0</Version>
+    <NeutralLanguage>en</NeutralLanguage>
+    <Author>PlatyDuckbill</Author>
+    <Name>DuckbillDock</Name>
+    <Punchline>A customizable shortcut dock for FFXIV Korea (development scaffold).</Punchline>
+    <Description>Development scaffold for a configurable shortcut dock.&#xA;Settings: /dbdock or /duckbilldock. Korean/English and smoke/pearl themes.&#xA;Direct shortcut buttons and hover-to-reveal bars are planned; they are not implemented in this version.&#xA;KR Dalamud API 15. No actions or chat messages are executed.</Description>
+    <Changelog>Initial scaffold: settings, localization, core definitions and pinned KR build references. In-game verification pending.</Changelog>
+    <RepoUrl>https://github.com/PlatyDuckbill/DuckbillDock</RepoUrl>
+    <IconUrl>https://raw.githubusercontent.com/PlatyDuckbill/DuckbillDock/main/assets/duckbilldock-icon.png</IconUrl>
+    <Tags>hotbar;shortcut;dock;한국어</Tags>
+    <DalamudApiLevel>15</DalamudApiLevel>
+    <ApplicableVersion>any</ApplicableVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DuckbillDock.Core/DuckbillDock.Core.csproj" />
+    <Content Include="../../assets/duckbilldock-icon.png" Link="images/icon.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Import Project="../../build/DalamudReferences.targets" />
+</Project>
