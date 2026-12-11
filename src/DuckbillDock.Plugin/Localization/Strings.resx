@@ -9,11 +9,8 @@
   <data name="SettingsTitle" xml:space="preserve">
     <value>Settings</value>
   </data>
-  <data name="ScaffoldDescription" xml:space="preserve">
-    <value>DuckbillDock is ready for development. This build contains the settings shell only.</value>
-  </data>
-  <data name="PlannedFeatures" xml:space="preserve">
-    <value>Planned: direct shortcut buttons, configurable bars and hover-to-reveal. No shortcuts are executed yet.</value>
+  <data name="Description" xml:space="preserve">
+    <value>Create bars and direct buttons. Changes apply immediately; use Save to keep them after reload. No server chat is sent.</value>
   </data>
   <data name="Language" xml:space="preserve">
     <value>Language</value>
@@ -28,9 +25,515 @@
     <value>Pearl</value>
   </data>
   <data name="UnsupportedConfig" xml:space="preserve">
-    <value>Configuration version {0} is unsupported. Settings are read-only; the saved configuration will not be overwritten.</value>
+    <value>Configuration version {0} or its bar/grid limits are unsupported. Settings are protected and will not be overwritten.</value>
   </data>
   <data name="SaveFailed" xml:space="preserve">
-    <value>Settings could not be saved. Please try the change again.</value>
+    <value>Save failed. Changes remain in memory; press Save to retry.</value>
   </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Saved automatically.</value>
+  </data>
+  <data name="Unsaved" xml:space="preserve">
+    <value>Unsaved changes. Save before closing to keep them.</value>
+  </data>
+  <data name="Bars" xml:space="preserve">
+    <value>Bars</value>
+  </data>
+  <data name="AddBar" xml:space="preserve">
+    <value>Add bar</value>
+  </data>
+  <data name="NewBar" xml:space="preserve">
+    <value>New bar</value>
+  </data>
+  <data name="EndPreview" xml:space="preserve">
+    <value>End preview</value>
+  </data>
+  <data name="SelectBar" xml:space="preserve">
+    <value>Select a bar to edit. New bars and buttons start disabled.</value>
+  </data>
+  <data name="PreviewHint" xml:space="preserve">
+    <value>Positioning preview. Click buttons to edit; actions are paused.</value>
+  </data>
+  <data name="BarEnabled" xml:space="preserve">
+    <value>Use this bar</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Visibility" xml:space="preserve">
+    <value>Visibility</value>
+  </data>
+  <data name="Always" xml:space="preserve">
+    <value>Always show</value>
+  </data>
+  <data name="OnHover" xml:space="preserve">
+    <value>Hide until mouse enters</value>
+  </data>
+  <data name="Columns" xml:space="preserve">
+    <value>Columns (horizontal)</value>
+  </data>
+  <data name="Rows" xml:space="preserve">
+    <value>Rows (vertical)</value>
+  </data>
+  <data name="LayoutHint" xml:space="preserve">
+    <value>Rows expand to fit all buttons. Large bars scroll; there is no eight-slot limit.</value>
+  </data>
+  <data name="ButtonSize" xml:space="preserve">
+    <value>Button size</value>
+  </data>
+  <data name="Spacing" xml:space="preserve">
+    <value>Spacing</value>
+  </data>
+  <data name="PositionX" xml:space="preserve">
+    <value>Bar X (%)</value>
+  </data>
+  <data name="PositionY" xml:space="preserve">
+    <value>Bar Y (%)</value>
+  </data>
+  <data name="HoverArea" xml:space="preserve">
+    <value>Opening area</value>
+  </data>
+  <data name="PositionXHover" xml:space="preserve">
+    <value>Area X (%)</value>
+  </data>
+  <data name="PositionYHover" xml:space="preserve">
+    <value>Area Y (%)</value>
+  </data>
+  <data name="Width" xml:space="preserve">
+    <value>Area width</value>
+  </data>
+  <data name="Height" xml:space="preserve">
+    <value>Area height</value>
+  </data>
+  <data name="CloseDelay" xml:space="preserve">
+    <value>Close delay (ms)</value>
+  </data>
+  <data name="Buttons" xml:space="preserve">
+    <value>Buttons</value>
+  </data>
+  <data name="AddButton" xml:space="preserve">
+    <value>Add button</value>
+  </data>
+  <data name="NewButton" xml:space="preserve">
+    <value>New button</value>
+  </data>
+  <data name="ButtonEnabled" xml:space="preserve">
+    <value>Turn on this button</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>Game icon ID (0: name)</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action when clicked</value>
+  </data>
+  <data name="NoAction" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="DockSettings" xml:space="preserve">
+    <value>Open DuckbillDock settings</value>
+  </data>
+  <data name="DalamudSettings" xml:space="preserve">
+    <value>Open Dalamud settings</value>
+  </data>
+  <data name="PluginInstaller" xml:space="preserve">
+    <value>Open installed plugins</value>
+  </data>
+  <data name="CurrentMap" xml:space="preserve">
+    <value>Open map at current position</value>
+  </data>
+  <data name="SavedMap" xml:space="preserve">
+    <value>Open map at saved position</value>
+  </data>
+  <data name="ActionUnsupported" xml:space="preserve">
+    <value>This action type is unsupported.</value>
+  </data>
+  <data name="LegacyCommand" xml:space="preserve">
+    <value>A legacy command string is preserved as data only. It is never executed.</value>
+  </data>
+  <data name="CaptureLocation" xml:space="preserve">
+    <value>Save current position for this button</value>
+  </data>
+  <data name="LocationSummary" xml:space="preserve">
+    <value>Territory {0}, map {1}; world position ({2:F1}, {3:F1}, {4:F1})</value>
+  </data>
+  <data name="LocationUnknown" xml:space="preserve">
+    <value>Location unknown or map data unavailable. Capture a position in a loaded zone.</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>Move earlier</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>Move later</value>
+  </data>
+  <data name="DeleteButton" xml:space="preserve">
+    <value>Delete button</value>
+  </data>
+  <data name="DeleteBar" xml:space="preserve">
+    <value>Delete this bar</value>
+  </data>
+  <data name="DragBar" xml:space="preserve">
+    <value>Drag here to move</value>
+  </data>
+  <data name="IconUnknown" xml:space="preserve">
+    <value>Icon unavailable; displaying the name instead.</value>
+  </data>
+  <data name="ActionDisabled" xml:space="preserve">
+    <value>Button disabled or no action selected.</value>
+  </data>
+  <data name="SessionUnknown" xml:space="preserve">
+    <value>Session unavailable. Wait for login and zone loading.</value>
+  </data>
+  <data name="ExecutionSucceeded" xml:space="preserve">
+    <value>Action request handled.</value>
+  </data>
+  <data name="ExecutionFailed" xml:space="preserve">
+    <value>Could not execute the action. No automatic retry.</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Appearance &amp; language</value>
+  </data>
+  <data name="SaveAndClose" xml:space="preserve">
+    <value>Save and close</value>
+  </data>
+  <data name="ExecutionPaused" xml:space="preserve">
+    <value>Shortcuts are paused while this window is open.</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="BarListStatus" xml:space="preserve">
+    <value>{0} · {1} buttons</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Create your first shortcut bar</value>
+  </data>
+  <data name="WelcomeHint" xml:space="preserve">
+    <value>Choose Add bar on the left. Give it a name, then add buttons for what you want to open.</value>
+  </data>
+  <data name="SetupSteps" xml:space="preserve">
+    <value>1. Add buttons and choose actions.  2. Turn on the bar and the buttons you need.  3. Save and close to use them.</value>
+  </data>
+  <data name="Readiness" xml:space="preserve">
+    <value>{0} buttons · {1} configured and on</value>
+  </data>
+  <data name="PlaceOnScreen" xml:space="preserve">
+    <value>Position on screen</value>
+  </data>
+  <data name="FinishPlacement" xml:space="preserve">
+    <value>Finish positioning</value>
+  </data>
+  <data name="TryReveal" xml:space="preserve">
+    <value>Try visibility</value>
+  </data>
+  <data name="EndTryReveal" xml:space="preserve">
+    <value>End visibility preview</value>
+  </data>
+  <data name="PlacementHint" xml:space="preserve">
+    <value>Drag the bar handle to move it. Click a button to edit, or + to add one. Only this selected bar gets editing tools.</value>
+  </data>
+  <data name="TryRevealHint" xml:space="preserve">
+    <value>For a hidden bar, move onto the marked area, then away to see it close. Nothing executes during this preview. Add a button first if this bar is empty.</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>Size &amp; position</value>
+  </data>
+  <data name="DeleteBarPrompt" xml:space="preserve">
+    <value>Delete this bar and all its buttons? Save afterwards to keep the deletion.</value>
+  </data>
+  <data name="ConfirmDelete" xml:space="preserve">
+    <value>Delete bar</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="EmptyBarHint" xml:space="preserve">
+    <value>No buttons yet. Add one yourself, or start with Current map, Dock settings and Installed plugins. All starter buttons are added turned off.</value>
+  </data>
+  <data name="AddStarterButtons" xml:space="preserve">
+    <value>Add 3 starter buttons</value>
+  </data>
+  <data name="NeedsAction" xml:space="preserve">
+    <value>Choose action</value>
+  </data>
+  <data name="ButtonEditor" xml:space="preserve">
+    <value>Selected button</value>
+  </data>
+  <data name="IconOptions" xml:space="preserve">
+    <value>Display icon</value>
+  </data>
+  <data name="IconHint" xml:space="preserve">
+    <value>The button name is shown by default. If you know a game icon ID, enter it below; otherwise keep the name display.</value>
+  </data>
+  <data name="UseName" xml:space="preserve">
+    <value>Use name</value>
+  </data>
+  <data name="EnableConfigured" xml:space="preserve">
+    <value>Turn on configured buttons</value>
+  </data>
+  <data name="LayoutExplanation" xml:space="preserve">
+    <value>Columns set how many buttons fit in each row. Extra buttons wrap automatically. Empty slots are not required.</value>
+  </data>
+  <data name="PositionHint" xml:space="preserve">
+    <value>Use Position on screen to drag the bar directly. The screen edges keep it in view.</value>
+  </data>
+  <data name="ResetPosition" xml:space="preserve">
+    <value>Move near bottom center</value>
+  </data>
+  <data name="AdvancedLayout" xml:space="preserve">
+    <value>More layout options</value>
+  </data>
+  <data name="AlwaysHint" xml:space="preserve">
+    <value>The bar stays visible while enabled. Start here, then try hiding it when you are comfortable.</value>
+  </data>
+  <data name="RevealExplanation" xml:space="preserve">
+    <value>A hidden bar needs a place to bring it back. Move your mouse onto its opening area to reveal it; moving inside the bar keeps it open. Moving away closes it after the delay.</value>
+  </data>
+  <data name="RevealAtBar" xml:space="preserve">
+    <value>Reveal where the bar is placed (recommended)</value>
+  </data>
+  <data name="RevealAtBarHint" xml:space="preserve">
+    <value>The hidden bar's own position is its opening area. Moving the bar moves that area too.</value>
+  </data>
+  <data name="RevealCustom" xml:space="preserve">
+    <value>Use a separate opening area</value>
+  </data>
+  <data name="RevealCustomHint" xml:space="preserve">
+    <value>For example, use a small area at the screen edge to open a bar elsewhere. Position both using the on-screen tools.</value>
+  </data>
+  <data name="PlaceRevealArea" xml:space="preserve">
+    <value>Position bar &amp; opening area</value>
+  </data>
+  <data name="AlignRevealArea" xml:space="preserve">
+    <value>Move opening area onto bar</value>
+  </data>
+  <data name="AdvancedArea" xml:space="preserve">
+    <value>Opening area numbers</value>
+  </data>
+  <data name="MapActionHint" xml:space="preserve">
+    <value>Opens a map with a flag. This does not move your character or teleport.</value>
+  </data>
+  <data name="ChooseActionHint" xml:space="preserve">
+    <value>First choose what this button should open.</value>
+  </data>
+  <data name="LocalActionHint" xml:space="preserve">
+    <value>Opens the selected settings or plugin list with one click.</value>
+  </data>
+  <data name="OverlayBarTitle" xml:space="preserve">
+    <value>{0} · positioning</value>
+  </data>
+  <data name="EmptyOverlay" xml:space="preserve">
+    <value>No buttons yet. Add your first button.</value>
+  </data>
+  <data name="TryAreaLabel" xml:space="preserve">
+    <value>{0}: move mouse here to reveal</value>
+  </data>
+  <data name="OverlayAreaTitle" xml:space="preserve">
+    <value>Opening area · {0}</value>
+  </data>
+  <data name="AreaDragHint" xml:space="preserve">
+    <value>Drag to move. Drag the bottom-right corner to resize. This area reveals the linked bar; it does not execute a button.</value>
+  </data>
+  <data name="PreviewButtonHint" xml:space="preserve">
+    <value>Click to edit this button in settings.</value>
+  </data>
+  <data name="EnableBarAndButtons" xml:space="preserve">
+    <value>Turn on this bar and its configured buttons</value>
+  </data>
+  <data name="SimpleIntro" xml:space="preserve">
+    <value>Add a bar and choose an icon and command. Click existing buttons below to edit.</value>
+  </data>
+  <data name="SimpleEmpty" xml:space="preserve">
+    <value>No bars yet. Add a bar to create its first button.</value>
+  </data>
+  <data name="AutoSaving" xml:space="preserve">
+    <value>Changes save automatically after editing.</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="PositionLocked" xml:space="preserve">
+    <value>Lock bar position</value>
+  </data>
+  <data name="EditOnBar" xml:space="preserve">
+    <value>Edit on screen</value>
+  </data>
+  <data name="LockHint" xml:space="preserve">
+    <value>Edit mode changes buttons. Run mode runs commands from enabled buttons.</value>
+  </data>
+  <data name="SimpleHide" xml:space="preserve">
+    <value>Hide when not hovered</value>
+  </data>
+  <data name="CommandInput" xml:space="preserve">
+    <value>Command</value>
+  </data>
+  <data name="GameIcon" xml:space="preserve">
+    <value>Game action (drag to assign)</value>
+  </data>
+  <data name="LocalActions" xml:space="preserve">
+    <value>Settings / map</value>
+  </data>
+  <data name="CommandHelp" xml:space="preserve">
+    <value>Enter one command below. Skill/item commands, maps and plugin settings are supported. Chat, macros and other plugin commands are unsupported.</value>
+  </data>
+  <data name="CommandExamples" xml:space="preserve">
+    <value>/ac "action name" &lt;t&gt; · /item "item name" &lt;me&gt; · /generalaction ID · /map · /xlplugins · /xlsettings. IDs also work. Chat, macros and other plugin commands are blocked.</value>
+  </data>
+  <data name="GameDropZone" xml:space="preserve">
+    <value>Drop a game icon here</value>
+  </data>
+  <data name="GameDropHint" xml:space="preserve">
+    <value>Drag from a game hotbar or action list. Action type and ID are copied. Macros, emotes, crafting actions and inventory slots are excluded.</value>
+  </data>
+  <data name="GameBindingSummary" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="NameOptional" xml:space="preserve">
+    <value>Name (optional)</value>
+  </data>
+  <data name="AutoIconHint" xml:space="preserve">
+    <value>0 = automatic game icon for the action. A custom ID changes only the image. Without an icon, the button name is shown.</value>
+  </data>
+  <data name="ApplyAndUse" xml:space="preserve">
+    <value>Save and use</value>
+  </data>
+  <data name="ApplyOnly" xml:space="preserve">
+    <value>Save button</value>
+  </data>
+  <data name="GameUnknown" xml:space="preserve">
+    <value>The game action or item could not be identified.</value>
+  </data>
+  <data name="NativeUnavailable" xml:space="preserve">
+    <value>The host could not resolve a required game binding. Import/execution is blocked.</value>
+  </data>
+  <data name="GameNotReady" xml:space="preserve">
+    <value>This action is currently unavailable. Check cooldown, target or unlock conditions.</value>
+  </data>
+  <data name="CommandBlocked" xml:space="preserve">
+    <value>Unsupported or invalid command. Chat, macros and indirect executors are blocked.</value>
+  </data>
+  <data name="DropUnsupported" xml:space="preserve">
+    <value>Unsupported drag. Use actions, general actions, usable items from a hotbar, or mounts. Macros, emotes, crafting actions and other kinds are blocked.</value>
+  </data>
+  <data name="EditButton" xml:space="preserve">
+    <value>Edit button</value>
+  </data>
+  <data name="LockPosition" xml:space="preserve">
+    <value>Switch to run mode</value>
+  </data>
+  <data name="UnlockPosition" xml:space="preserve">
+    <value>Switch to edit mode</value>
+  </data>
+  <data name="SizeAndLayout" xml:space="preserve">
+    <value>Size &amp; layout</value>
+  </data>
+  <data name="EditButtonHint" xml:space="preserve">
+    <value>Click: edit. Right-click: menu.</value>
+  </data>
+  <data name="BarContextHint" xml:space="preserve">
+    <value>Right-click for bar settings. Click an empty slot for bar settings.</value>
+  </data>
+  <data name="MoveBarHint" xml:space="preserve">
+    <value>Drag this name strip to move the bar, then press Lock.</value>
+  </data>
+  <data name="AddOrDrop" xml:space="preserve">
+    <value>Add button</value>
+  </data>
+  <data name="DropAgain">
+    <value>Hover over the unlocked bar briefly before releasing the icon.</value>
+  </data>
+  <data name="EditMode" xml:space="preserve"><value>Edit mode: click to edit</value></data>
+  <data name="RunMode" xml:space="preserve"><value>Run mode: click to run</value></data>
+  <data name="SaveModeHint" xml:space="preserve"><value>Save and keep editing: new buttons stay disabled. Save and use: enable this bar/button and enter run mode.</value></data>
+  <data name="AutomaticIcon" xml:space="preserve"><value>Use action picture automatically</value></data>
+  <data name="PictureOnlyHint" xml:space="preserve"><value>The icon tab changes only the picture; the action tab changes only the action.</value></data>
+  <data name="StepAction" xml:space="preserve"><value>1. What should this button do?</value></data>
+  <data name="StepIcon" xml:space="preserve"><value>2. Which picture should the button show?</value></data>
+  <data name="SearchCategory" xml:space="preserve"><value>Category</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Previous</value></data>
+  <data name="PictureSearchHint" xml:space="preserve"><value>Name of a skill, item or mount whose picture you want</value></data>
+  <data name="ChosenAction" xml:space="preserve"><value>Selected action: {0}</value></data>
+  <data name="PictureFallbackHint" xml:space="preserve"><value>The bar shows the button name when no picture is available or while it loads.</value></data>
+  <data name="SearchGameAction" xml:space="preserve"><value>Find skill or item</value></data>
+  <data name="EditorIntro" xml:space="preserve"><value>Edit button</value></data>
+  <data name="SelectActionFirst" xml:space="preserve"><value>Configure a command or macro on the action tab.</value></data>
+  <data name="ChoosePicture" xml:space="preserve"><value>Choose another picture</value></data>
+  <data name="TargetSelf" xml:space="preserve"><value>Use on myself</value></data>
+  <data name="ExecutionSummary" xml:space="preserve"><value>Will run: {0}</value></data>
+  <data name="CustomPicture" xml:space="preserve"><value>Custom picture</value></data>
+  <data name="MountCategory" xml:space="preserve"><value>Mounts</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Next</value></data>
+  <data name="SearchPrompt" xml:space="preserve"><value>Type part of a name, then click a result with its picture.</value></data>
+  <data name="ActionSearchHint" xml:space="preserve"><value>Type a skill, item or mount name</value></data>
+  <data name="ItemCategory" xml:space="preserve"><value>Usable items</value></data>
+  <data name="SkillCategory" xml:space="preserve"><value>Skills</value></data>
+  <data name="GeneralCategory" xml:space="preserve"><value>General actions</value></data>
+  <data name="PictureFallback" xml:space="preserve"><value>Name</value></data>
+  <data name="OptionalDrop" xml:space="preserve"><value>Or drop a skill/item from the game hotbar here</value></data>
+  <data name="CatalogHint" xml:space="preserve"><value>Results come from game data. Learning, ownership and usability are checked when running.</value></data>
+  <data name="NoSearchResults" xml:space="preserve"><value>No matches. Try another category or name.</value></data>
+  <data name="CommandPlaceholder" xml:space="preserve"><value>/ac &quot;skill name&quot; or /xlplugins</value></data>
+  <data name="StepFinish" xml:space="preserve"><value>3. Name and save</value></data>
+  <data name="Searching" xml:space="preserve"><value>Preparing results…</value></data>
+  <data name="EditorSafety" xml:space="preserve"><value>Set the display icon and actual action separately. Changing one keeps the other unchanged.</value></data>
+  <data name="LocationCaptured" xml:space="preserve"><value>Current location captured.</value></data>
+  <data name="AmbiguousAction" xml:space="preserve"><value>Same name: drag from the game hotbar</value></data>
+  <data name="ChangeAction" xml:space="preserve"><value>Choose a different action</value></data>
+  <data name="IconDropHint" xml:space="preserve"><value>Dropping here changes only the picture. The action and command stay unchanged.</value></data>
+  <data name="ActionDropZone" xml:space="preserve"><value>Drop a skill, item or mount here to assign the action</value></data>
+  <data name="PictureTab" xml:space="preserve"><value>Icon</value></data>
+  <data name="ActionDropHint" xml:space="preserve"><value>Dropping here replaces only the action. The display icon and button name stay unchanged.</value></data>
+  <data name="ExecutionTab" xml:space="preserve"><value>Action</value></data>
+  <data name="IconDropZone" xml:space="preserve"><value>Drop a game icon here to use its picture</value></data>
+  <data name="IconSkills" xml:space="preserve"><value>Action and status pictures</value></data>
+  <data name="IconMenus" xml:space="preserve"><value>Menu and map pictures</value></data>
+  <data name="IconItems" xml:space="preserve"><value>Item pictures</value></data>
+  <data name="ImageImportFailed" xml:space="preserve"><value>Could not import the image. Choose a PNG/JPG up to 8 MB.</value></data>
+  <data name="ImportImage" xml:space="preserve"><value>Import image</value></data>
+  <data name="BrowseGameIcons" xml:space="preserve"><value>Browse game icons</value></data>
+  <data name="ImageImportHint" xml:space="preserve"><value>PNG/JPG up to 8 MB. Imported images are copied into the plugin folder.</value></data>
+  <data name="ReplaceLegacyAction" xml:space="preserve"><value>Legacy direct actions are preserved but paused. Enter a command to convert this button.</value></data>
+  <data name="IconOther" xml:space="preserve"><value>Other pictures</value></data>
+  <data name="MacroLineBlocked" xml:space="preserve"><value>Line {0} is unsupported. Nothing will run.</value></data>
+  <data name="ScriptInput" xml:space="preserve"><value>Multiline macro</value></data>
+  <data name="MacroNumber" xml:space="preserve"><value>Macro number (1–100)</value></data>
+  <data name="StopMacro" xml:space="preserve"><value>Stop</value></data>
+  <data name="ExecutionFormat" xml:space="preserve"><value>Execution format</value></data>
+  <data name="SharedMacro" xml:space="preserve"><value>Shared macros (unchecked: individual)</value></data>
+  <data name="MacroRunning" xml:space="preserve"><value>Macro running. Use /dbdock stop to stop it.</value></data>
+  <data name="MacroHelp" xml:space="preserve"><value>Up to 15 lines. Supported commands, /wait 1–60 and &lt;wait.seconds&gt;. Chat or other plugin commands block the entire macro. A failed step stops execution.</value></data>
+  <data name="SingleInput" xml:space="preserve"><value>Single command</value></data>
+  <data name="SavedMacroUnavailable" xml:space="preserve"><value>Cannot read the saved macro. Check login and the selected slot.</value></data>
+  <data name="MacroBusy" xml:space="preserve"><value>A macro is running. Stop it first.</value></data>
+  <data name="SavedMacroInput" xml:space="preserve"><value>Saved game macro</value></data>
+  <data name="MacroStopped" xml:space="preserve"><value>Macro stopped.</value></data>
+  <data name="IconListEnd" xml:space="preserve"><value>End of icons.</value></data>
+  <data name="BarSettings" xml:space="preserve"><value>Bar settings</value></data>
+  <data name="GridEditHint" xml:space="preserve"><value>Edit mode: click an empty slot to configure it; drag buttons to move or swap. Click the bar name for settings, or drag it to move the bar.</value></data>
+  <data name="EditModeChoice" xml:space="preserve"><value>Edit mode</value></data>
+  <data name="DeleteButtonPrompt" xml:space="preserve"><value>Delete this button? Its slot will remain empty.</value></data>
+  <data name="EmptySlot" xml:space="preserve"><value>Empty slot</value></data>
+  <data name="SlotChanged" xml:space="preserve"><value>The edited slot changed. Select the slot again.</value></data>
+  <data name="BarMode" xml:space="preserve"><value>Mode</value></data>
+  <data name="GridCapacity" xml:space="preserve"><value>{0} rows × {1} columns · {2} slots</value></data>
+  <data name="BarHandleHint" xml:space="preserve"><value>Click for bar settings. Drag to move the bar.</value></data>
+  <data name="GridIntro" xml:space="preserve"><value>Select a bar to configure it. Up to 10 bars, each with a grid of up to 12 by 12 slots.</value></data>
+  <data name="RunModeChoice" xml:space="preserve"><value>Run mode</value></data>
+  <data name="BackToBars" xml:space="preserve"><value>All bars</value></data>
+  <data name="GridResizeBlocked" xml:space="preserve"><value>Some buttons are outside the smaller grid. Move them into the grid or delete them in the button editor first.</value></data>
+  <data name="BarLimitReached" xml:space="preserve"><value>You can create up to 10 bars.</value></data>
+  <data name="SlotEditHint" xml:space="preserve"><value>Click to edit. Drag to move or swap.</value></data>
+  <data name="BarHandleLockedHint" xml:space="preserve"><value>Click for bar settings. Position locked; right-click to unlock.</value></data>
+  <data name="EndEditMode" xml:space="preserve"><value>Done editing</value></data>
+  <data name="HideEmptySlots" xml:space="preserve"><value>Hide empty slots in run mode</value></data>
+  <data name="TestStarted" xml:space="preserve"><value>Action test started.</value></data>
+  <data name="TestSucceeded" xml:space="preserve"><value>Action test request processed.</value></data>
+  <data name="TestAction" xml:space="preserve"><value>Test action</value></data>
+  <data name="SlotBeingEdited" xml:space="preserve"><value>This slot has an unsaved new button. Save or cancel it before moving another button here.</value></data>
+  <data name="TestActionHint" xml:space="preserve"><value>Runs the current input without saving it or changing the bar mode.</value></data>
 </root>
