@@ -2,8 +2,8 @@
   "Author": "PlatyDuckbill",
   "Name": "DuckbillDock",
   "InternalName": "DuckbillDock",
-  "AssemblyVersion": "0.1.0.0",
-  "Description": "Fixed-grid shortcut bars with separate icon and command settings.\nUp to 10 bars with 12x12 slots. Drag bar names to position and swap slots in edit mode. Browse icons or import PNG/JPG.\nButton saving is independent of bar activation. Unsaved actions can be tested explicitly. /dbdock or /duckbilldock.\nKR Dalamud API 15. Single commands, validated multiline macros and saved game macros; no server chat. In-game verification pending.",
+  "AssemblyVersion": "0.1.0.1",
+  "Description": "Fixed-grid shortcut bars with separate icon and command settings.\nUp to 10 bars with 12x12 slots. Drag bar names to position and swap slots in edit mode. Browse icons or import PNG/JPG.\nButton saving is independent of bar activation. Unsaved actions can be tested explicitly. /dbdock or /duckbilldock.\nKR Dalamud API 15. Single commands, validated multiline macros, saved game macros and registered plugin commands; no direct server chat dispatch. In-game verification pending.",
   "ApplicableVersion": "any",
   "RepoUrl": "https://github.com/PlatyDuckbill/DuckbillDock",
   "Tags": [
@@ -17,12 +17,12 @@
   "LoadSync": false,
   "CanUnloadAsync": false,
   "LoadPriority": 0,
-  "IconUrl": "https://raw.githubusercontent.com/PlatyDuckbill/DuckbillDock/v0.1.0.0/assets/duckbilldock-icon.png",
+  "IconUrl": "https://raw.githubusercontent.com/PlatyDuckbill/DuckbillDock/v0.1.0.1/assets/duckbilldock-icon.png",
   "Punchline": "Customizable direct shortcut bars for FFXIV Korea.",
-  "Changelog": "Separate bar configuration, button editing and explicit action testing. Removed save-and-use from button editors and central notifications. Local system messages, name-only tooltips, direct millisecond input, editable grid controls and slot moves while editing. Schema 7 and pinned references unchanged. In-game verification pending.",
+  "Changelog": "Support registered Dalamud plugin commands such as /dbfs, including arguments, multiline macros and unsaved action tests. Recheck live registrations before execution. In-game verification pending.",
   "AcceptsFeedback": true,
-  "DownloadLinkInstall": "https://github.com/PlatyDuckbill/DuckbillDock/releases/download/v0.1.0.0/DuckbillDock-0.1.0.0.zip",
-  "DownloadLinkUpdate": "https://github.com/PlatyDuckbill/DuckbillDock/releases/download/v0.1.0.0/DuckbillDock-0.1.0.0.zip",
+  "DownloadLinkInstall": "https://github.com/PlatyDuckbill/DuckbillDock/releases/download/v0.1.0.1/DuckbillDock-0.1.0.1.zip",
+  "DownloadLinkUpdate": "https://github.com/PlatyDuckbill/DuckbillDock/releases/download/v0.1.0.1/DuckbillDock-0.1.0.1.zip",
   "IsHide": false,
   "IsTestingExclusive": false
 }
