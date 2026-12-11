@@ -51,7 +51,8 @@ internal sealed class ActionExecutor(
         {
             var resolved = game.ResolveCommand(shortcut.Input);
             if (resolved.Entry is { } entry) return game.Unavailable(entry.Binding);
-            if (resolved.Local == ShortcutAction.None) return TextKey.CommandBlocked;
+            if (resolved.Local == ShortcutAction.None &&
+                !PluginCommands.TryResolve(commands, shortcut.Input, out _, out _, out _)) return TextKey.CommandBlocked;
             if (resolved.Local == ShortcutAction.PluginInstaller && PluginInstallerToggle() is null) return TextKey.ActionUnsupported;
             if (resolved.Local == ShortcutAction.CurrentMap && CurrentLocation is null) return TextKey.LocationUnknown;
         }
@@ -90,6 +91,12 @@ internal sealed class ActionExecutor(
                 return shortcut.Game is { } binding && game.Execute(binding);
             case ShortcutAction.Command:
                 var resolved = game.ResolveCommand(shortcut.Input);
+                if (resolved.Entry is null && resolved.Local == ShortcutAction.None &&
+                    PluginCommands.TryResolve(commands, shortcut.Input, out var command, out var arguments, out var handler))
+                {
+                    try { handler!(command, arguments); return true; }
+                    catch { return false; }
+                }
                 if (resolved.Local == ShortcutAction.PluginInstaller)
                 {
                     var toggle = PluginInstallerToggle();

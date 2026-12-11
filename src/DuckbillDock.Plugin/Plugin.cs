@@ -68,7 +68,7 @@ public sealed class Plugin : IDalamudPlugin
         var migrated = config.MigrateKnownVersion();
         readOnly = config.Version != Configuration.CurrentVersion || !config.HasSupportedGrid();
         game = new(data, targets, objects);
-        macros = new(game, gameGui);
+        macros = new(game, gameGui, commands);
         iconLibrary = new(textures, Path.Combine(pluginInterface.GetPluginConfigDirectory(), "icons"));
         executor = new(pluginInterface, client, player, objects, conditions, gameGui, data, game, commands, () => settings!.OpenManager());
         settings = new(config, () => saveRequested = true, OnEdited, icons, game, macros, iconLibrary, Report, QueueTest, StopRun, readOnly) { Dirty = migrated };

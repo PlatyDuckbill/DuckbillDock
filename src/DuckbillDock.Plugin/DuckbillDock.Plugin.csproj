@@ -2,14 +2,14 @@
   <PropertyGroup>
     <AssemblyName>DuckbillDock</AssemblyName>
     <RootNamespace>DuckbillDock.Plugin</RootNamespace>
-    <Version>0.1.0.0</Version>
+    <Version>0.1.0.1</Version>
     <NeutralLanguage>en</NeutralLanguage>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Author>PlatyDuckbill</Author>
     <Name>DuckbillDock</Name>
     <Punchline>Customizable direct shortcut bars for FFXIV Korea.</Punchline>
-    <Description>Fixed-grid shortcut bars with separate icon and command settings.&#xA;Up to 10 bars with 12x12 slots. Drag bar names to position and swap slots in edit mode. Browse icons or import PNG/JPG.&#xA;Button saving is independent of bar activation. Unsaved actions can be tested explicitly. /dbdock or /duckbilldock.&#xA;KR Dalamud API 15. Single commands, validated multiline macros and saved game macros; no server chat. In-game verification pending.</Description>
-    <Changelog>Separate bar configuration, button editing and explicit action testing. Removed save-and-use from button editors and central notifications. Local system messages, name-only tooltips, direct millisecond input, editable grid controls and slot moves while editing. Schema 7 and pinned references unchanged. In-game verification pending.</Changelog>
+    <Description>Fixed-grid shortcut bars with separate icon and command settings.&#xA;Up to 10 bars with 12x12 slots. Drag bar names to position and swap slots in edit mode. Browse icons or import PNG/JPG.&#xA;Button saving is independent of bar activation. Unsaved actions can be tested explicitly. /dbdock or /duckbilldock.&#xA;KR Dalamud API 15. Single commands, validated multiline macros, saved game macros and registered plugin commands; no direct server chat dispatch. In-game verification pending.</Description>
+    <Changelog>Support registered Dalamud plugin commands such as /dbfs, including arguments, multiline macros and unsaved action tests. Recheck live registrations before execution. In-game verification pending.</Changelog>
     <RepoUrl>https://github.com/PlatyDuckbill/DuckbillDock</RepoUrl>
     <IconUrl>https://raw.githubusercontent.com/PlatyDuckbill/DuckbillDock/main/assets/duckbilldock-icon.png</IconUrl>
     <Tags>hotbar;shortcut;dock;한국어</Tags>

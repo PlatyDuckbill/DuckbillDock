@@ -379,10 +379,10 @@
     <value>Settings / map</value>
   </data>
   <data name="CommandHelp" xml:space="preserve">
-    <value>Enter one command below. Skill/item commands, maps and plugin settings are supported. Chat, macros and other plugin commands are unsupported.</value>
+    <value>Enter one command. Commands and arguments registered by installed Dalamud plugins are also supported.</value>
   </data>
   <data name="CommandExamples" xml:space="preserve">
-    <value>/ac "action name" &lt;t&gt; · /item "item name" &lt;me&gt; · /generalaction ID · /map · /xlplugins · /xlsettings. IDs also work. Chat, macros and other plugin commands are blocked.</value>
+    <value>/dbfs · /plugincommand arguments · /ac "action name" &lt;t&gt; · /xlplugins. The plugin must be installed and its command registered.</value>
   </data>
   <data name="GameDropZone" xml:space="preserve">
     <value>Drop a game icon here</value>
@@ -415,7 +415,7 @@
     <value>This action is currently unavailable. Check cooldown, target or unlock conditions.</value>
   </data>
   <data name="CommandBlocked" xml:space="preserve">
-    <value>Unsupported or invalid command. Chat, macros and indirect executors are blocked.</value>
+    <value>Unsupported or unregistered command. Check the plugin installation and command spelling.</value>
   </data>
   <data name="DropUnsupported" xml:space="preserve">
     <value>Unsupported drag. Use actions, general actions, usable items from a hotbar, or mounts. Macros, emotes, crafting actions and other kinds are blocked.</value>
@@ -477,7 +477,7 @@
   <data name="OptionalDrop" xml:space="preserve"><value>Or drop a skill/item from the game hotbar here</value></data>
   <data name="CatalogHint" xml:space="preserve"><value>Results come from game data. Learning, ownership and usability are checked when running.</value></data>
   <data name="NoSearchResults" xml:space="preserve"><value>No matches. Try another category or name.</value></data>
-  <data name="CommandPlaceholder" xml:space="preserve"><value>/ac &quot;skill name&quot; or /xlplugins</value></data>
+  <data name="CommandPlaceholder" xml:space="preserve"><value>/dbfs or /plugincommand arguments</value></data>
   <data name="StepFinish" xml:space="preserve"><value>3. Name and save</value></data>
   <data name="Searching" xml:space="preserve"><value>Preparing results…</value></data>
   <data name="EditorSafety" xml:space="preserve"><value>Set the display icon and actual action separately. Changing one keeps the other unchanged.</value></data>
@@ -506,7 +506,7 @@
   <data name="ExecutionFormat" xml:space="preserve"><value>Execution format</value></data>
   <data name="SharedMacro" xml:space="preserve"><value>Shared macros (unchecked: individual)</value></data>
   <data name="MacroRunning" xml:space="preserve"><value>Macro running. Use /dbdock stop to stop it.</value></data>
-  <data name="MacroHelp" xml:space="preserve"><value>Up to 15 lines. Supported commands, /wait 1–60 and &lt;wait.seconds&gt;. Chat or other plugin commands block the entire macro. A failed step stops execution.</value></data>
+  <data name="MacroHelp" xml:space="preserve"><value>Up to 15 lines. Installed plugin commands, supported game commands, /wait 1–60 and &lt;wait.seconds&gt;. Unregistered commands are blocked; execution stops on failure.</value></data>
   <data name="SingleInput" xml:space="preserve"><value>Single command</value></data>
   <data name="SavedMacroUnavailable" xml:space="preserve"><value>Cannot read the saved macro. Check login and the selected slot.</value></data>
   <data name="MacroBusy" xml:space="preserve"><value>A macro is running. Stop it first.</value></data>

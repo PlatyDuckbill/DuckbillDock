@@ -12,7 +12,7 @@ https://raw.githubusercontent.com/PlatyDuckbill/DuckbillRepo/main/pluginmaster.j
 
 기존 DuckbillRepo 주소를 이미 등록했다면 새 주소를 추가하지 않고 목록을 새로고침하세요. 방금 안내했던 Dock 개별 repo.json 주소는 사용하지 않습니다.
 
-[0.1.0.0 배포 안내](docs/RELEASES/0.1.0.0.md) · [GitHub Release](https://github.com/PlatyDuckbill/DuckbillDock/releases/tag/v0.1.0.0)
+[0.1.0.1 배포 안내](docs/RELEASES/0.1.0.1.md) · [GitHub Release](https://github.com/PlatyDuckbill/DuckbillDock/releases/tag/v0.1.0.1)
 
 한국 FFXIV용 고정 격자 단축바. **바 최대 10개, 각 바 최대 12행 × 12열(144칸)**. 새 UX의 인게임 확인은 아직 수행하지 않았습니다.
 

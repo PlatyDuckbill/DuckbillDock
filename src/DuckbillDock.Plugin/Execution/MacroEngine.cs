@@ -17,7 +17,7 @@ internal sealed record MacroPlan(IReadOnlyList<MacroStep> Steps);
 internal sealed record MacroCheck(MacroPlan? Plan, int ErrorLine, string? Name = null, string? Script = null);
 
 // This is a closed command interpreter, not a call to the game's macro/chat engine.
-internal sealed class MacroEngine(GameActions game, IGameGui gui)
+internal sealed class MacroEngine(GameActions game, IGameGui gui, ICommandManager commands)
 {
     private readonly Dictionary<MacroInput, (long At, MacroCheck Check)> cache = [];
     public bool Ready { get; set; }
@@ -56,7 +56,8 @@ internal sealed class MacroEngine(GameActions game, IGameGui gui)
         if (!Enum.IsDefined(input.Kind)) return new(null, 0);
         var now = Environment.TickCount64;
         if (!fresh && cache.TryGetValue(input, out var old) &&
-            (input.Kind != CommandInputKind.SavedMacro || now - old.At < 250)) return old.Check;
+            input.Kind == CommandInputKind.SavedMacro && now - old.At < 250 && old.Check.Script is { } cachedSource)
+            return Parse(cachedSource, false) with { Name = old.Check.Name, Script = cachedSource };
         var source = input.Text;
         string? name = null;
         if (input.Kind == CommandInputKind.SavedMacro)
@@ -101,7 +102,8 @@ internal sealed class MacroEngine(GameActions game, IGameGui gui)
             if (!single && (line.StartsWith("/micon ", StringComparison.OrdinalIgnoreCase) ||
                             line.StartsWith("/macroicon ", StringComparison.OrdinalIgnoreCase))) continue;
             var resolved = game.ResolveCommand(line);
-            if (resolved.Entry is null && resolved.Local == ShortcutAction.None) return new(null, i + 1);
+            if (resolved.Entry is null && resolved.Local == ShortcutAction.None &&
+                !PluginCommands.TryResolve(commands, line, out _, out _, out _)) return new(null, i + 1);
             steps.Add(new(line, wait));
         }
         return steps.Count == 0 ? new(null, 0) : new(new(steps.ToArray()), 0);
