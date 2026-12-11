@@ -1,5 +1,17 @@
 # 다음 작업 시작점
 
+## 공개 배포 — 2026-12-11 · 0.1.0.0
+
+사용자 요청으로 첫 GitHub 사전 배포를 공개했다. 이 절이 아래 배포 준비/배포 없음 과거 기록보다 우선한다.
+
+- Release: https://github.com/PlatyDuckbill/DuckbillDock/releases/tag/v0.1.0.0 (공개, 사전 배포).
+- 배포 소스 커밋: ae09d2fdd12a7e447008bf27237c5854da0b7e49. 소스 커밋 기준으로 다시 빌드/패키징했으며 이전 준비용 ZIP 대신 이 파일을 올렸다.
+- 공개 latest.zip SHA256: 63cc11289716865971ca8e25ad058c9c85f32a602ea48027d00e77e545a950cf. GitHub 업로드 digest, 익명 공개 다운로드, SHA256SUMS가 일치한다.
+- 공개 다운로드 ZIP을 풀어 7개 항목·내부 버전/API를 확인했고, 다운로드한 실제 DLL로 GameDataProbe resources의 고정 참조·한영 236키·Core 독립성 검사를 다시 통과했다.
+- 이 커밋에서 전용 설치 목록 repo.json을 등록한다. 주소: https://raw.githubusercontent.com/PlatyDuckbill/DuckbillDock/main/repo.json. 설치/갱신 링크는 고정 v0.1.0.0/latest.zip이다.
+- 설치 목록의 공개 접근과 내용 대조를 마지막으로 확인한다. 다른 Duckbill 저장소/공식 Dalamud 목록은 수정하지 않았다. 사용자 게임 환경에 자동 설치하지 않았다.
+- 자동 테스트와 전 경우의 인게임 검증은 수행하지 않았다. 이 한계는 Release 설명에 명시했다. 다음 코드 수정은 기존 태그/첨부물을 덮어쓰지 말고 새 버전으로 배포한다.
+
 ## 배포 준비 — 2026-12-11 · 0.1.0.0
 
 사용자가 공개 배포를 요청했다. 이 절이 아래 '커밋/배포 없음' 과거 기록보다 우선한다. 현재 소스와 패키지를 준비했으며 공개 Release/설치 목록 연결을 진행한다.

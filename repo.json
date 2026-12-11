@@ -1,0 +1,31 @@
+[
+  {
+    "Author": "PlatyDuckbill",
+    "Name": "DuckbillDock",
+    "InternalName": "DuckbillDock",
+    "AssemblyVersion": "0.1.0.0",
+    "Description": "Fixed-grid shortcut bars with separate icon and command settings.\nUp to 10 bars with 12x12 slots. Drag bar names to position and swap slots in edit mode. Browse icons or import PNG/JPG.\nButton saving is independent of bar activation. Unsaved actions can be tested explicitly. /dbdock or /duckbilldock.\nKR Dalamud API 15. Single commands, validated multiline macros and saved game macros; no server chat. In-game verification pending.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/PlatyDuckbill/DuckbillDock",
+    "Tags": [
+      "hotbar",
+      "shortcut",
+      "dock",
+      "한국어"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IconUrl": "https://raw.githubusercontent.com/PlatyDuckbill/DuckbillDock/main/assets/duckbilldock-icon.png",
+    "Punchline": "Customizable direct shortcut bars for FFXIV Korea.",
+    "Changelog": "Separate bar configuration, button editing and explicit action testing. Removed save-and-use from button editors and central notifications. Local system messages, name-only tooltips, direct millisecond input, editable grid controls and slot moves while editing. Schema 7 and pinned references unchanged. In-game verification pending.",
+    "AcceptsFeedback": true,
+    "DownloadLinkInstall": "https://github.com/PlatyDuckbill/DuckbillDock/releases/download/v0.1.0.0/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/PlatyDuckbill/DuckbillDock/releases/download/v0.1.0.0/latest.zip",
+    "DownloadLinkTesting": "https://github.com/PlatyDuckbill/DuckbillDock/releases/download/v0.1.0.0/latest.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false
+  }
+]
