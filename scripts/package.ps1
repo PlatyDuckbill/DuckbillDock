@@ -23,8 +23,11 @@ if (!$OutputDirectory) {
 }
 $OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
 New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
-$assetUrl = "$repo/releases/download/v$version/latest.zip"
-foreach ($name in @('DownloadLinkInstall','DownloadLinkUpdate','DownloadLinkTesting')) { $manifest[$name] = $assetUrl }
+$assetName = "DuckbillDock-$version.zip"
+$assetUrl = "$repo/releases/download/v$version/$assetName"
+foreach ($name in @('DownloadLinkInstall','DownloadLinkUpdate')) { $manifest[$name] = $assetUrl }
+[void]$manifest.Remove('DownloadLinkTesting')
+$manifest.IconUrl = "https://raw.githubusercontent.com/PlatyDuckbill/DuckbillDock/v$version/assets/duckbilldock-icon.png"
 $manifest.IsHide = $false
 $manifest.IsTestingExclusive = $false
 $manifestJson = ($manifest | ConvertTo-Json -Depth 20) + "`n"
@@ -33,7 +36,7 @@ $files = @('DuckbillDock.dll','DuckbillDock.Core.dll','DuckbillDock.deps.json','
 foreach ($file in $files) {
     if (!(Test-Path -LiteralPath (Join-Path $built $file) -PathType Leaf)) { throw "Missing release file: $file" }
 }
-$archivePath = Join-Path $OutputDirectory 'latest.zip'
+$archivePath = Join-Path $OutputDirectory $assetName
 $stream = [IO.File]::Open($archivePath, [IO.FileMode]::CreateNew)
 try {
     $zip = [IO.Compression.ZipArchive]::new($stream, [IO.Compression.ZipArchiveMode]::Create, $true)
@@ -75,9 +78,8 @@ try {
     }
 } finally { $zip.Dispose() }
 $hash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant()
-[IO.File]::WriteAllText((Join-Path $OutputDirectory 'SHA256SUMS.txt'), "$hash  latest.zip`n", [Text.UTF8Encoding]::new($false))
-[IO.File]::WriteAllText((Join-Path $OutputDirectory 'repo.json'),
-    (ConvertTo-Json -InputObject @($manifest) -Depth 20) + "`n", [Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText((Join-Path $OutputDirectory "$assetName.sha256"), "$hash  $assetName`n", [Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText((Join-Path $OutputDirectory 'release.json'), $manifestJson, [Text.UTF8Encoding]::new($false))
 [pscustomobject]@{Version=$version;Tag="v$version";Archive=$archivePath;Sha256=$hash;
-    Checksums=(Join-Path $OutputDirectory 'SHA256SUMS.txt');RepositoryJson=(Join-Path $OutputDirectory 'repo.json');
+    Checksums=(Join-Path $OutputDirectory "$assetName.sha256");ReleaseManifest=(Join-Path $OutputDirectory 'release.json');
     Entries=$files.Count} | ConvertTo-Json

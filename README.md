@@ -4,11 +4,13 @@
 
 ## 설치
 
-초기 사전 배포판입니다. Dalamud의 사용자 지정 플러그인 저장소에 다음 주소를 추가하고 **DuckbillDock**을 설치하세요.
+공용 DuckbillRepo에서 제공하는 초기 배포판입니다. Dalamud의 사용자 지정 플러그인 저장소에 다음 주소를 추가하고 **DuckbillDock**을 설치하세요.
 
 ```text
-https://raw.githubusercontent.com/PlatyDuckbill/DuckbillDock/main/repo.json
+https://raw.githubusercontent.com/PlatyDuckbill/DuckbillRepo/main/pluginmaster.json
 ```
+
+기존 DuckbillRepo 주소를 이미 등록했다면 새 주소를 추가하지 않고 목록을 새로고침하세요. 방금 안내했던 Dock 개별 repo.json 주소는 사용하지 않습니다.
 
 [0.1.0.0 배포 안내](docs/RELEASES/0.1.0.0.md) · [GitHub Release](https://github.com/PlatyDuckbill/DuckbillDock/releases/tag/v0.1.0.0)
 
