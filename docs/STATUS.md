@@ -1,5 +1,16 @@
 # 현재 상태
 
+## 공개 배포 — 2026-12-11 · 0.1.0.1
+
+사용자 요청으로 다른 Dalamud 플러그인 명령 지원을 공개 배포했다. 아래 미배포 기록보다 이 절이 우선한다.
+
+- Release: https://github.com/PlatyDuckbill/DuckbillDock/releases/tag/v0.1.0.1 (일반 공개). 소스/태그 001707a, 배포 객체 3c8a5ca. 기존 0.1.0.0 태그/첨부는 유지했다.
+- 공개 DuckbillDock-0.1.0.1.zip SHA256: fb32197cf1624dd97a83770ab6a87d267a63b3bd876c19bc6e7b5b178d7ae2ab. 업로드 digest·익명 다운로드·체크섬 일치. 공개 DLL 한영 236키·고정 참조·Core 독립성·태그 아이콘 검사 통과.
+- 새 버전 Debug/Release 빌드 경고 0·오류 0, 패키지 7개 파일 검사 통과. 공용 sync.ps1 및 -Check 통과. 기존 다른 플러그인 버전은 유지했다.
+- 공용 목록 dfb838e와 실제 main/pluginmaster.json 모두 Dock 0.1.0.1 전체 필드가 원본과 일치한다. 설치 주소는 기존 DuckbillRepo/main/pluginmaster.json이다.
+- 공용 Actions https://github.com/PlatyDuckbill/DuckbillRepo/actions/runs/48806801653 성공. 자동 테스트와 사용자 게임 환경 설치/인게임 검증은 수행하지 않았다.
+
+
 ## 최신 변경 — 2026-12-11 다른 Dalamud 플러그인 명령 지원
 
 사용자가 /dbfs 등 다른 플러그인 명령의 단축바 등록을 요청했다. 이 절이 아래 다른 플러그인 명령 차단 계약보다 우선한다.
