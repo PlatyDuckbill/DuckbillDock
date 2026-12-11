@@ -263,3 +263,5 @@ Debug/Release 각각 경고 0·오류 0.
 - 이 커밋에서 전용 설치 목록 repo.json을 등록한다. 주소: https://raw.githubusercontent.com/PlatyDuckbill/DuckbillDock/main/repo.json. 설치/갱신 링크는 고정 v0.1.0.0/latest.zip이다.
 - 설치 목록의 공개 접근과 내용 대조를 마지막으로 확인한다. 다른 Duckbill 저장소/공식 Dalamud 목록은 수정하지 않았다. 사용자 게임 환경에 자동 설치하지 않았다.
 - 자동 테스트와 전 경우의 인게임 검증은 수행하지 않았다. 이 한계는 Release 설명에 명시했다. 다음 코드 수정은 기존 태그/첨부물을 덮어쓰지 말고 새 버전으로 배포한다.
+
+공개 설치 목록 최종 확인: main/repo.json HTTP 200, 설치 ZIP HTTP 200, 단일 DuckbillDock 0.1.0.0/API 15 항목·설치/갱신/테스트 링크·로컬 JSON 일치, v0.1.0.0 태그가 ae09d2fdd12a7e447008bf27237c5854da0b7e49를 가리킴을 확인했다. 공개 배포와 설치 목록 등록 완료.
