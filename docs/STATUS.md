@@ -9,7 +9,7 @@
 - 새 ZIP SHA256: ef9ec4897e725f3f4b3a5d39a4f91d2312381904368c0ec3cb5f965fe4bd195f. 실행 DLL/Core DLL/한국어 리소스는 최초 공개 ZIP과 바이트가 같다. 내장 다운로드 메타데이터와 아이콘 주소만 공용 규약에 맞췄다.
 - 공용 자동화가 일반 Release만 받으므로 사전 공개 표시를 해제했다. 인게임 전 경우 확인 미완료 설명은 유지하며 이를 안정성 검증 완료로 취급하지 않는다. 검증 규칙을 완화하지 않는다.
 - 사용자 정정이 공용 저장소의 Dock 등록 변경을 명시적으로 허용한다. 다른 개별 Duckbill 플러그인의 소스와 Release는 변경하지 않는다.
-- 공용 sources.json 등록·전체 소스/공개 패키지 검증·Actions·공개 목록 확인을 진행한다. 자동 테스트/게임 환경 자동 설치는 하지 않는다.
+- 공용 등록 완료: DuckbillRepo 04a470ae6e637244e7fb9ed135628cd079ac3737. Actions https://github.com/PlatyDuckbill/DuckbillRepo/actions/runs/48801962499 성공. 고정 커밋의 익명 공개 목록 HTTP 200·Dock 0.1.0.0 전체 21필드와 원본 일치, GitHub API main에도 반영을 확인했다. main raw 주소는 확인 시점 CDN 캐시로 이전 목록을 반환했다. 기존 공용 URL은 그대로 사용하며 캐시 갱신 후 표시된다. 실제 Dalamud 설치/인게임 확인과 자동 테스트는 수행하지 않았다.
 
 ## 공개 배포 — 2026-12-11 · 0.1.0.0
 
