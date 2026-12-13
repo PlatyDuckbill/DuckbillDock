@@ -12,6 +12,13 @@ public sealed class DockDefinition
     public int Columns { get; set; } = 4;
     public int Rows { get; set; } = 2;
     public DockVisibility Visibility { get; set; } = DockVisibility.OnHover;
+    public bool RevealOnScreenEdge { get; set; }
+    public DockScreenEdge RevealEdge { get; set; } = DockScreenEdge.Bottom;
+    public float EdgeRevealWidth { get; set; } = 8;
+    public bool SlideEnabled { get; set; }
+    // Entry direction is chosen explicitly, independently of the reveal edge.
+    public DockScreenEdge SlideFrom { get; set; } = DockScreenEdge.Bottom;
+    public int SlideDurationMs { get; set; } = 220;
     // Positions are fractions of the main viewport; dimensions are logical UI pixels.
     public float X { get; set; } = .1f;
     public float Y { get; set; } = .3f;
@@ -32,6 +39,8 @@ public enum DockVisibility
     Always,
     OnHover,
 }
+
+public enum DockScreenEdge { Top, Bottom, Left, Right }
 
 public sealed class ShortcutDefinition
 {

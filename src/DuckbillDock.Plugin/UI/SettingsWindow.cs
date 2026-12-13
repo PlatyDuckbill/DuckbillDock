@@ -23,6 +23,12 @@ internal sealed partial class SettingsWindow(Configuration config, Action save, 
     public bool ButtonEditorOpen => IsOpen && buttonEditor;
     public bool SaveFailed { get; set; }
     public bool Dirty { get; set; }
+    public Action? ShowChangelog { get; set; }
+    public Func<bool>? HasUnreadChangelog { get; set; }
+    public override void OnOpen()
+    {
+        if (!buttonEditor && HasUnreadChangelog?.Invoke() == true) ShowChangelog?.Invoke();
+    }
     public void Notify(TextKey key) => report(key);
     public void ClearPreview()
     {
@@ -130,6 +136,9 @@ internal sealed partial class SettingsWindow(Configuration config, Action save, 
             }
             else
             {
+                if (GameThemeChrome.Button(L(HasUnreadChangelog?.Invoke() == true ? TextKey.UpdatesNew : TextKey.UpdatesOpen), new(-1, 0)))
+                    ShowChangelog?.Invoke();
+                ImGui.Separator();
                 ImGui.TextWrapped(T(TextKey.GridIntro));
                 ImGui.BeginDisabled(config.Docks.Count >= Configuration.MaxDocks);
                 if (GameThemeChrome.Button(L(TextKey.AddBar))) NewDock();
@@ -235,15 +244,16 @@ internal sealed partial class SettingsWindow(Configuration config, Action save, 
             ImGui.EndTable();
         }
         ImGui.TextDisabled(UiText.Get(TextKey.GridCapacity, dock.Rows, dock.Columns, Capacity(dock)));
+        ImGui.TextUnformatted(T(TextKey.ButtonSize));
         if (ImGui.BeginTable("ButtonDimensions", 2, ImGuiTableFlags.SizingStretchProp))
         {
             ImGui.TableSetupColumn("Size", ImGuiTableColumnFlags.WidthStretch);
             ImGui.TableSetupColumn("ExactSize", ImGuiTableColumnFlags.WidthFixed, ImGui.GetFontSize() * 7);
-            ImGui.TableNextColumn(); ImGui.TextUnformatted(T(TextKey.ButtonSize)); ImGui.SetNextItemWidth(-1);
+            ImGui.TableNextColumn(); ImGui.SetNextItemWidth(-1);
             var size = (int)dock.ButtonSize;
             if (ImGui.SliderInt("###ButtonSize", ref size, 20, 128, "%d px", ImGuiSliderFlags.AlwaysClamp))
             { dock.ButtonSize = Math.Clamp(size, 20, 128); fieldSize = (int)dock.ButtonSize; MarkDirty(); }
-            ImGui.TableNextColumn(); ImGui.TextUnformatted("px"); ImGui.SetNextItemWidth(-1);
+            ImGui.TableNextColumn(); ImGui.SetNextItemWidth(-1);
             var edited = ImGui.InputInt("###ExactSize", ref fieldSize, 1, 4);
             if (CommitNumber(edited))
             {
@@ -258,9 +268,13 @@ internal sealed partial class SettingsWindow(Configuration config, Action save, 
             ImGui.TableSetupColumn("Visibility", ImGuiTableColumnFlags.WidthStretch);
             ImGui.TableSetupColumn("Delay", ImGuiTableColumnFlags.WidthFixed, ImGui.GetFontSize() * 10);
             ImGui.TableNextColumn(); ImGui.TextUnformatted(T(TextKey.Visibility)); ImGui.SetNextItemWidth(-1);
-            var visibility = dock.Visibility == DockVisibility.OnHover ? 1 : 0;
+            var visibility = Enum.IsDefined(dock.Visibility) ? (int)dock.Visibility : -1;
             if (GameThemeChrome.Combo("###Visibility", ref visibility, [T(TextKey.Always), T(TextKey.SimpleHide)], 2))
-            { dock.Visibility = visibility == 1 ? DockVisibility.OnHover : DockVisibility.Always; dock.UseBarAreaForHover = true; MarkDirty(); }
+            {
+                dock.Visibility = (DockVisibility)visibility;
+                if (dock.Visibility == DockVisibility.OnHover) dock.UseBarAreaForHover = true;
+                MarkDirty();
+            }
             ImGui.TableNextColumn(); ImGui.TextUnformatted(T(TextKey.CloseDelay)); ImGui.SetNextItemWidth(-1);
             ImGui.BeginDisabled(dock.Visibility != DockVisibility.OnHover);
             var edited = ImGui.InputInt("###CloseDelay", ref fieldDelay, 50, 250);
@@ -271,14 +285,79 @@ internal sealed partial class SettingsWindow(Configuration config, Action save, 
             }
             ImGui.EndDisabled(); ImGui.EndTable();
         }
+        ImGui.BeginDisabled(dock.Visibility != DockVisibility.OnHover);
+        var revealOnEdge = dock.RevealOnScreenEdge;
+        var edgeRow = BeginBehaviorRow("EdgeRevealOptions", TextKey.RevealOnScreenEdge, TextKey.EdgeRevealHint, ref revealOnEdge, out var changed);
+        if (changed) { dock.RevealOnScreenEdge = revealOnEdge; MarkDirty(); }
+        if (edgeRow)
+        {
+            ImGui.BeginDisabled(!revealOnEdge);
+            ImGui.TableNextColumn(); ImGui.TextUnformatted(T(TextKey.RevealEdge)); ImGui.SetNextItemWidth(-1);
+            var edge = Enum.IsDefined(dock.RevealEdge) ? (int)dock.RevealEdge : -1;
+            if (GameThemeChrome.Combo("###RevealEdge", ref edge,
+                [T(TextKey.EdgeTop), T(TextKey.EdgeBottom), T(TextKey.EdgeLeft), T(TextKey.EdgeRight)], 4))
+            { dock.RevealEdge = (DockScreenEdge)edge; MarkDirty(); }
+            ImGui.TableNextColumn(); ImGui.TextUnformatted(T(TextKey.EdgeRevealWidth)); ImGui.SetNextItemWidth(-1);
+            var width = dock.EdgeRevealWidth;
+            if (ImGui.SliderFloat("###EdgeRevealWidth", ref width, 2, 64, "%.0f px", ImGuiSliderFlags.AlwaysClamp))
+            { dock.EdgeRevealWidth = Math.Clamp(width, 2, 64); MarkDirty(); }
+            ImGui.EndDisabled(); ImGui.EndTable();
+        }
+        var slideEnabled = dock.SlideEnabled;
+        var slideRow = BeginBehaviorRow("SlideOptions", TextKey.SlideEnabled, TextKey.SlideHint, ref slideEnabled, out changed);
+        if (changed) { dock.SlideEnabled = slideEnabled; MarkDirty(); }
+        if (slideRow)
+        {
+            ImGui.BeginDisabled(!slideEnabled);
+            ImGui.TableNextColumn(); ImGui.TextUnformatted(T(TextKey.SlideFrom)); ImGui.SetNextItemWidth(-1);
+            var from = Enum.IsDefined(dock.SlideFrom) ? (int)dock.SlideFrom : -1;
+            if (GameThemeChrome.Combo("###SlideFrom", ref from,
+                [T(TextKey.SlideFromTop), T(TextKey.SlideFromBottom), T(TextKey.SlideFromLeft), T(TextKey.SlideFromRight)], 4))
+            { dock.SlideFrom = (DockScreenEdge)from; MarkDirty(); }
+            ImGui.TableNextColumn(); ImGui.TextUnformatted(T(TextKey.SlideDuration)); ImGui.SetNextItemWidth(-1);
+            var duration = dock.SlideDurationMs;
+            if (ImGui.SliderInt("###SlideDuration", ref duration, 100, 1000, "%d ms", ImGuiSliderFlags.AlwaysClamp))
+            { dock.SlideDurationMs = Math.Clamp(duration, 100, 1000); MarkDirty(); }
+            ImGui.EndDisabled(); ImGui.EndTable();
+        }
+        ImGui.EndDisabled();
+        ImGui.Separator();
         var hideEmpty = dock.HideEmptySlots;
         if (ImGui.Checkbox(L(TextKey.HideEmptySlots), ref hideEmpty)) { dock.HideEmptySlots = hideEmpty; MarkDirty(); }
-        if (GameThemeChrome.Disclosure(L(TextKey.AdvancedLayout)))
+        ImGui.TextUnformatted(T(TextKey.Spacing)); ImGui.SetNextItemWidth(-1);
+        var gap = dock.Spacing;
+        if (ImGui.SliderFloat("###SlotSpacing", ref gap, 0, 24, "%.0f px")) { dock.Spacing = Math.Clamp(gap, 0, 24); MarkDirty(); }
+    }
+    private static bool BeginBehaviorRow(string id, TextKey option, TextKey hint, ref bool enabled, out bool changed)
+    {
+        // Reserve the same toggle width in both rows; wrap before controls get cramped.
+        var labelWidth = Math.Max(ImGui.CalcTextSize(T(TextKey.RevealOnScreenEdge)).X, ImGui.CalcTextSize(T(TextKey.SlideEnabled)).X);
+        var toggleWidth = labelWidth + ImGui.GetFrameHeight() + ImGui.CalcTextSize("(?)").X + ImGui.GetStyle().ItemSpacing.X * 3;
+        var inline = ImGui.GetContentRegionAvail().X >= toggleWidth + ImGui.GetFontSize() * 18;
+        changed = !inline && BehaviorToggle(option, hint, ref enabled);
+        if (!ImGui.BeginTable(id, inline ? 3 : 2, ImGuiTableFlags.SizingStretchProp)) return false;
+        if (inline) ImGui.TableSetupColumn("Toggle", ImGuiTableColumnFlags.WidthFixed, toggleWidth);
+        ImGui.TableSetupColumn("Direction", ImGuiTableColumnFlags.WidthStretch, 1);
+        ImGui.TableSetupColumn("Amount", ImGuiTableColumnFlags.WidthStretch, 1);
+        if (inline)
         {
-            ImGui.TextUnformatted(T(TextKey.Spacing)); ImGui.SetNextItemWidth(-1);
-            var gap = dock.Spacing;
-            if (ImGui.SliderFloat("###SlotSpacing", ref gap, 0, 24, "%.0f px")) { dock.Spacing = Math.Clamp(gap, 0, 24); MarkDirty(); }
+            ImGui.TableNextColumn(); ImGui.Dummy(new(0, ImGui.GetTextLineHeight()));
+            changed = BehaviorToggle(option, hint, ref enabled);
         }
+        return true;
+    }
+    private static bool BehaviorToggle(TextKey option, TextKey hint, ref bool enabled)
+    {
+        var changed = ImGui.Checkbox(L(option), ref enabled);
+        var hovered = ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled);
+        ImGui.SameLine(); ImGui.TextDisabled("(?)");
+        if (hovered || ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+        {
+            ImGui.BeginTooltip(); ImGui.PushTextWrapPos(ImGui.GetFontSize() * 26);
+            ImGui.TextUnformatted(T(hint));
+            ImGui.PopTextWrapPos(); ImGui.EndTooltip();
+        }
+        return changed;
     }
     private static bool CommitNumber(bool edited) => ImGui.IsItemDeactivatedAfterEdit() || edited && !ImGui.IsItemActive();
     private void Resize(DockDefinition dock, int rows, int columns)

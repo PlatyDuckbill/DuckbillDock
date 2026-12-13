@@ -10,7 +10,7 @@ namespace DuckbillDock.Plugin.UI;
 
 internal sealed unsafe class DockRenderer
 {
-    private sealed class HoverState { public double Until; public bool Open, Menu, Locked; }
+    private sealed class HoverState { public double Until; public bool Open, Menu, Locked; public float Reveal; }
     private readonly Dictionary<Guid, HoverState> states = [];
     private readonly record struct SlotPayload(Guid Dock, Guid Button, Guid Owner, long Epoch);
     private readonly Guid owner = Guid.NewGuid();
@@ -42,11 +42,42 @@ internal sealed unsafe class DockRenderer
         dock.X = Math.Clamp(offset.X / Math.Max(1, viewport.WorkSize.X), 0, 1);
         dock.Y = Math.Clamp(offset.Y / Math.Max(1, viewport.WorkSize.Y), 0, 1);
     }
+    private static Rect ScreenEdge(DockDefinition dock, float scale)
+    {
+        // Observe the main game viewport without an input window covering its edge.
+        var viewport = ImGui.GetMainViewport();
+        var size = Vector2.Max(Vector2.One, viewport.Size);
+        var width = Math.Min(Finite(dock.EdgeRevealWidth, 8, 2, 64) * scale, Math.Min(size.X, size.Y));
+        return dock.RevealEdge switch
+        {
+            DockScreenEdge.Top => new(viewport.Pos, new(size.X, width)),
+            DockScreenEdge.Bottom => new(viewport.Pos + new Vector2(0, size.Y - width), new(size.X, width)),
+            DockScreenEdge.Left => new(viewport.Pos, new(width, size.Y)),
+            DockScreenEdge.Right => new(viewport.Pos + new Vector2(size.X - width, 0), new(width, size.Y)),
+            _ => default,
+        };
+    }
+    private static Vector2 SlidePosition(DockDefinition dock, Rect bar, float reveal)
+    {
+        var viewport = ImGui.GetMainViewport();
+        var start = dock.SlideFrom switch
+        {
+            DockScreenEdge.Top => new Vector2(bar.Min.X, viewport.Pos.Y - bar.Size.Y - 1),
+            DockScreenEdge.Bottom => new Vector2(bar.Min.X, viewport.Pos.Y + viewport.Size.Y + 1),
+            DockScreenEdge.Left => new Vector2(viewport.Pos.X - bar.Size.X - 1, bar.Min.Y),
+            DockScreenEdge.Right => new Vector2(viewport.Pos.X + viewport.Size.X + 1, bar.Min.Y),
+            _ => bar.Min,
+        };
+        // Smoothstep gives gentle starts/stops and continuous positions on reversal.
+        var eased = reveal * reveal * (3 - 2 * reveal);
+        return Vector2.Lerp(start, bar.Min, eased);
+    }
     public void Draw(Configuration config, SettingsWindow settings, bool ready, bool clickArmed,
         IReadOnlyDictionary<Guid, TextKey?> availability, IReadOnlyDictionary<uint, ISharedImmediateTexture?> icons,
         IReadOnlyDictionary<Guid, GameEntry?> entries, IReadOnlyDictionary<string, ISharedImmediateTexture?> customIcons, Action<Guid, Guid> click)
     {
         var now = Now;
+        var elapsed = lastDraw == 0 || now - lastDraw > .5 ? 0 : (float)Math.Max(0, now - lastDraw);
         if (!ready || now - lastDraw > .5) { states.Clear(); epoch++; }
         lastDraw = now;
         if (!ready) return;
@@ -59,7 +90,7 @@ internal sealed unsafe class DockRenderer
             if (!edit && (!dock.Enabled || !Enum.IsDefined(dock.Visibility))) { states.Remove(dock.Id); continue; }
             if (!edit && dock.HideEmptySlots && dock.Shortcuts.Count == 0) { states.Remove(dock.Id); continue; }
             if (!states.TryGetValue(dock.Id, out var state)) states[dock.Id] = state = new() { Locked = dock.Locked };
-            if (state.Locked != dock.Locked) { state.Open = false; state.Until = 0; state.Locked = dock.Locked; }
+            if (state.Locked != dock.Locked) { state.Open = false; state.Until = 0; state.Reveal = 0; state.Locked = dock.Locked; }
             var columns = Math.Clamp(dock.Columns, 1, Configuration.MaxAxis);
             var rows = Math.Clamp(dock.Rows, 1, Configuration.MaxAxis);
             var slot = Finite(dock.ButtonSize, 44, 20, 128) * scale;
@@ -81,20 +112,40 @@ internal sealed unsafe class DockRenderer
             var bar = edit ? editor : new Rect(editor.Min + gridOffset, new(MathF.Ceiling(gridSize.X), MathF.Ceiling(gridSize.Y)));
             var trigger = dock.UseBarAreaForHover ? bar : Place(dock.HoverX, dock.HoverY,
                 new Vector2(Finite(dock.HoverWidth, 180, 8, 1200), Finite(dock.HoverHeight, 24, 8, 600)) * scale);
-            var overTrigger = !edit && dock.Visibility == DockVisibility.OnHover && !state.Open && Trigger(dock.Id, trigger);
+            var overEdge = dock.RevealOnScreenEdge && Enum.IsDefined(dock.RevealEdge) && ScreenEdge(dock, scale).Contains(ImGui.GetMousePos());
+            var overTrigger = !edit && dock.Visibility == DockVisibility.OnHover &&
+                (overEdge || !state.Open && Trigger(dock.Id, trigger));
             var bridge = new Rect(Vector2.Min(trigger.Min, bar.Min), Vector2.Max(trigger.Max, bar.Max) - Vector2.Min(trigger.Min, bar.Min));
+            // The original hover bridge stays local to the bar/reveal area. Edge
+            // reveal adds an opening condition, not a screen-wide keep-open rectangle.
             if (overTrigger || state.Open && !ImGui.IsWindowHovered(ImGuiHoveredFlags.AnyWindow) && bridge.Contains(ImGui.GetMousePos()))
                 state.Until = now + Math.Clamp(dock.CloseDelayMs, 150, 2000) / 1000d;
-            var visible = edit || state.Menu || dock.Visibility == DockVisibility.Always || overTrigger || state.Open && now <= state.Until;
-            if (visible)
+            var animate = !edit && dock.Visibility == DockVisibility.OnHover && dock.SlideEnabled && Enum.IsDefined(dock.SlideFrom);
+            var visible = edit || state.Menu || dock.Visibility == DockVisibility.Always || overTrigger ||
+                state.Open && (now <= state.Until || animate && state.Reveal < 1);
+            if (animate)
             {
-                ImGui.SetNextWindowPos(bar.Min); ImGui.SetNextWindowSize(bar.Size);
+                var wasOpening = visible && state.Reveal < 1;
+                var step = elapsed * 1000 / Math.Clamp(dock.SlideDurationMs, 100, 1000);
+                state.Reveal = Math.Clamp(state.Reveal + (visible ? step : -step), 0, 1);
+                // Start the full close delay after arrival, even if it is shorter
+                // than the animation. The bar must not reverse halfway into opening.
+                if (wasOpening) state.Until = now + Math.Clamp(dock.CloseDelayMs, 150, 2000) / 1000d;
+            }
+            else state.Reveal = visible ? 1 : 0;
+            var interactive = !animate || visible && state.Reveal >= 1;
+            if (visible || state.Reveal > 0)
+            {
+                if (animate) ImGui.SetNextWindowViewport(ImGui.GetMainViewport().ID);
+                ImGui.SetNextWindowPos(animate ? SlidePosition(dock, bar, state.Reveal) : bar.Min);
+                ImGui.SetNextWindowSize(bar.Size);
                 ImGui.SetNextWindowContentSize(contentSize);
                 ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(spacing));
                 ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, padding);
                 ImGui.PushStyleVar(ImGuiStyleVar.WindowMinSize, Vector2.One);
                 ImGui.PushStyleVar(ImGuiStyleVar.WindowBorderSize, border);
                 if (ImGui.Begin($"###DuckbillDock.Bar.{dock.Id}", Flags | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse |
+                    (interactive ? ImGuiWindowFlags.None : ImGuiWindowFlags.NoInputs) |
                     (edit ? ImGuiWindowFlags.None : ImGuiWindowFlags.NoBackground)))
                 {
                     ImGui.SetScrollX(0); ImGui.SetScrollY(0);
@@ -157,7 +208,7 @@ internal sealed unsafe class DockRenderer
                         }
                         if (button is not null && !string.IsNullOrWhiteSpace(button.Name) && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                             ImGui.SetTooltip(button.Name);
-                        if (pressed && ImGui.GetMouseDragDelta(ImGuiMouseButton.Left).LengthSquared() == 0)
+                        if (interactive && pressed && ImGui.GetMouseDragDelta(ImGuiMouseButton.Left).LengthSquared() == 0)
                         {
                             if (edit) { if (!settings.ButtonEditorOpen) settings.EditSlot(dock, index); }
                             else if (button is null) settings.OpenDock(dock);

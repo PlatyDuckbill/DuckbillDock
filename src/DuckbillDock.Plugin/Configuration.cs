@@ -6,12 +6,13 @@ namespace DuckbillDock.Plugin;
 [Serializable]
 public sealed class Configuration : IPluginConfiguration
 {
-    public const int CurrentVersion = 7;
+    public const int CurrentVersion = 10;
     public const int MaxDocks = 10;
     public const int MaxAxis = 12;
     public const int MaxSlots = MaxAxis * MaxAxis;
     public int Version { get; set; } = CurrentVersion;
     public string UiLanguage { get; set; } = "ko";
+    public string LastSeenChangelogVersion { get; set; } = "";
     public string Theme { get; set; } = "smoke";
     public List<DockDefinition> Docks { get; set; } = [];
 
@@ -23,11 +24,22 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool MigrateKnownVersion()
     {
-        // Schema 7 only adds an opt-in empty-slot display policy. Fixed slots,
-        // coordinates and activation from schema 6 stay exactly as stored.
-        if (Version == 6)
+        // Schema 10 adds opt-in slide settings; schema 9's stored data is intact.
+        if (Version == 9)
         {
             if (!HasSupportedGrid()) return false;
+            Version = CurrentVersion; return true;
+        }
+        // Schema 9 separates edge reveal from visibility. Schema 8's numeric mode 2
+        // becomes ordinary hover hiding plus the explicit edge opt-in. Preserve the
+        // selected edge, width, positions, slots and activation. Older schemas leave
+        // the new opt-in false; schema 6 also gains schema 7's empty-slot defaults.
+        if (Version is 6 or 7 or 8)
+        {
+            if (!HasSupportedGrid()) return false;
+            if (Version == 8)
+                foreach (var dock in Docks.Where(d => (int)d.Visibility == 2))
+                { dock.Visibility = DockVisibility.OnHover; dock.RevealOnScreenEdge = true; }
             Version = CurrentVersion; return true;
         }
         if (Version is not (1 or 2 or 3 or 4 or 5)) return false;

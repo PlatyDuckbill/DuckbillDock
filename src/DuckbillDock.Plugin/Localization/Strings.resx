@@ -536,4 +536,39 @@
   <data name="TestAction" xml:space="preserve"><value>Test action</value></data>
   <data name="SlotBeingEdited" xml:space="preserve"><value>This slot has an unsaved new button. Save or cancel it before moving another button here.</value></data>
   <data name="TestActionHint" xml:space="preserve"><value>Runs the current input without saving it or changing the bar mode.</value></data>
+  <data name="UpdatesBundled" xml:space="preserve"><value>Update history bundled with your installed version.</value></data>
+  <data name="UpdatesInitialBars" xml:space="preserve"><value>Create up to 10 bars, each with up to 12×12 slots, and drag a bar name to move it.</value></data>
+  <data name="UpdatesInitialCommands" xml:space="preserve"><value>Assign a single command, a multiline macro with waits, or a personal/shared saved macro.</value></data>
+  <data name="UpdatesInitialEditing" xml:space="preserve"><value>Move and swap buttons and test actions while editing. Hide empty slots in run mode and lock bar positions.</value></data>
+  <data name="UpdatesInitialIcons" xml:space="preserve"><value>Choose game icons or import PNG/JPG images. Configure button pictures and execution commands independently.</value></data>
+  <data name="UpdatesInitialTitle" xml:space="preserve"><value>Your own shortcut bars</value></data>
+  <data name="UpdatesNew" xml:space="preserve"><value>New updates · View history</value></data>
+  <data name="UpdatesOpen" xml:space="preserve"><value>View update history</value></data>
+  <data name="UpdatesPluginAvailability" xml:space="preserve"><value>Live command registrations are checked before execution. Unloaded plugins and failed calls stop the macro.</value></data>
+  <data name="UpdatesPluginCommands" xml:space="preserve"><value>Assign commands and arguments registered by installed Dalamud plugins, such as /dbfs, to a button.</value></data>
+  <data name="UpdatesPluginMacros" xml:space="preserve"><value>Use plugin commands in single commands, multiline macros and saved macros, and test them from the button editor.</value></data>
+  <data name="UpdatesPluginTitle" xml:space="preserve"><value>Commands from other plugins</value></data>
+  <data name="UpdatesTitle" xml:space="preserve"><value>Update history</value></data>
+  <data name="RevealOnScreenEdge" xml:space="preserve"><value>Also reveal at screen edge</value></data>
+  <data name="RevealEdge" xml:space="preserve"><value>Reveal edge</value></data>
+  <data name="EdgeTop" xml:space="preserve"><value>Top</value></data>
+  <data name="EdgeBottom" xml:space="preserve"><value>Bottom</value></data>
+  <data name="EdgeLeft" xml:space="preserve"><value>Left</value></data>
+  <data name="EdgeRight" xml:space="preserve"><value>Right</value></data>
+  <data name="EdgeRevealWidth" xml:space="preserve"><value>Detection width</value></data>
+  <data name="EdgeRevealHint" xml:space="preserve"><value>When hiding on mouse leave, reveal the bar from its usual hover area or anywhere along the selected game viewport edge. The bar appears at its saved position. Detection width follows UI scaling; increase the close delay if you need more time to reach the bar. Unused while always visible.</value></data>
+  <data name="SlideEnabled" xml:space="preserve"><value>Use slide animation</value></data>
+  <data name="SlideFrom" xml:space="preserve"><value>Entry direction</value></data>
+  <data name="SlideFromTop" xml:space="preserve"><value>From top</value></data>
+  <data name="SlideFromBottom" xml:space="preserve"><value>From bottom</value></data>
+  <data name="SlideFromLeft" xml:space="preserve"><value>From left</value></data>
+  <data name="SlideFromRight" xml:space="preserve"><value>From right</value></data>
+  <data name="SlideDuration" xml:space="preserve"><value>Travel time (ms)</value></data>
+  <data name="SlideHint" xml:space="preserve"><value>When hiding on mouse leave, slide in from outside the screen in the selected direction to the saved position, then slide out the same way when hiding. Configure this independently of edge reveal. Buttons accept clicks after arrival, when the close delay starts. Unused in edit mode or while always visible.</value></data>
+  <data name="UpdatesEdgeSlideTitle" xml:space="preserve"><value>Edge reveal and slide animations</value></data>
+  <data name="UpdatesEdgeReveal" xml:space="preserve"><value>Enable screen-edge reveal per bar and choose its detection edge and width, alongside the usual hover area.</value></data>
+  <data name="UpdatesSlideAnimation" xml:space="preserve"><value>Choose each bar's entry direction and travel time for a smooth slide in from outside the screen and back out when hiding.</value></data>
+  <data name="UpdatesCompactSettings" xml:space="preserve"><value>Settings align toggles, directions and amounts, with detailed help in (?) tooltips. Button spacing is always visible.</value></data>
+  <data name="UpdatesHistoryWindow" xml:space="preserve"><value>View update history from the bar list or /dbdock changelog. Unread updates open alongside settings and remember when read.</value></data>
+  <data name="UpdatesSchema10" xml:space="preserve"><value>Migrate to settings schema 10 while preserving positions, buttons and activation. Edge reveal and slides default off. Full in-game verification is still pending.</value></data>
 </root>

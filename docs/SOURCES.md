@@ -75,3 +75,11 @@
 - [Utf8String](https://github.com/aers/FFXIVClientStructs/blob/d6397a76b3a63c2b247025dc296653182b718ca6/FFXIVClientStructs/FFXIV/Client/System/String/Utf8String.cs)
 
 2026-12-11 열람. 자료 구조와 공개 생성 바인딩의 선언을 참고했다. 원본 소스/시그니처/오프셋은 Plugin에 복사하지 않았으며, 관리 문자열 복사·허용 명령 검사·대기 실행기는 새로 작성했다. KR 디스크의 getter/배열/줄 구조와 별도로 대조했다. 쓰기/게임 매크로 실행 함수는 사용하지 않는다. 새 패키지 의존성을 추가하지 않았다.
+## 업데이트 내역 UX 참고 — 2026-12-12
+
+- https://github.com/PlatyDuckbill/DuckbillCalendar/blob/aa35a99f6dbb67a6ad01582efebf80c080d19675/src/DuckbillCalendar.Plugin/UI/ReleaseNotesPanel.cs
+  - 고정 revision: aa35a99f6dbb67a6ad01582efebf80c080d19675. 이 체크아웃에는 프로젝트 LICENSE/COPYING 선언이 없다.
+- https://github.com/PlatyDuckbill/DuckbillFisher/blob/b75c20832c7de01dfda94db9ec4796beffd803e7/src/DuckbillFisher.Plugin/UI/ChangelogWindow.cs
+  - 고정 revision: b75c20832c7de01dfda94db9ec4796beffd803e7. 저장소 LICENSE: AGPL-3.0.
+
+사용자 요청의 '다른 것들처럼'에 해당하는 별도 내역 창·새 업데이트 표시·설정 열 때 미확인 내역 표시라는 UX를 참고했다. 원본 구현/문구/아이콘을 복사하지 않고 DuckbillDock의 WindowSystem·테마·한영 리소스·저장 경로에 맞춰 새로 구현했다. 다른 저장소는 읽기만 했으며 런타임 의존성은 없다.

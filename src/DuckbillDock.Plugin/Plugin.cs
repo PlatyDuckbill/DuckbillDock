@@ -33,6 +33,8 @@ public sealed class Plugin : IDalamudPlugin
     private readonly Dictionary<Guid, GameEntry?> entries = [];
     private readonly DockRenderer renderer = new();
     private readonly SettingsWindow settings;
+    private readonly ChangelogWindow changelog;
+    private bool changelogDirty;
     private readonly ActionExecutor executor;
     private readonly GameActions game;
     private readonly IconLibrary iconLibrary;
@@ -72,12 +74,21 @@ public sealed class Plugin : IDalamudPlugin
         iconLibrary = new(textures, Path.Combine(pluginInterface.GetPluginConfigDirectory(), "icons"));
         executor = new(pluginInterface, client, player, objects, conditions, gameGui, data, game, commands, () => settings!.OpenManager());
         settings = new(config, () => saveRequested = true, OnEdited, icons, game, macros, iconLibrary, Report, QueueTest, StopRun, readOnly) { Dirty = migrated };
+        changelog = new(config, () =>
+        {
+            if (readOnly) return;
+            config.LastSeenChangelogVersion = ChangelogWindow.LatestVersion;
+            changelogDirty = saveRequested = true;
+        });
+        settings.ShowChangelog = changelog.Open;
+        settings.HasUnreadChangelog = () => changelog.HasUnread;
         try
         {
             windows.AddWindow(settings);
+            windows.AddWindow(changelog);
             foreach (var command in new[] { "/dbdock", "/duckbilldock" })
             {
-                var info = new CommandInfo(OnCommand) { HelpMessage = "DuckbillDock settings / 덕빌 독 설정; /dbdock stop: stop macro" };
+                var info = new CommandInfo(OnCommand) { HelpMessage = "DuckbillDock settings / 덕빌 독 설정; /dbdock changelog: 업데이트 내역; /dbdock stop: stop macro" };
                 if (!commands.AddHandler(command, info))
                     throw new InvalidOperationException($"Command already registered: {command}");
                 registeredCommands.Add(command, info);
@@ -251,7 +262,7 @@ public sealed class Plugin : IDalamudPlugin
             {
                 saveRequested = false;
                 saveAt = long.MaxValue;
-                try { pluginInterface.SavePluginConfig(config); settings.SavedSuccessfully(); }
+                try { pluginInterface.SavePluginConfig(config); settings.SavedSuccessfully(); changelogDirty = false; }
                 catch (Exception exception)
                 { settings.SaveFailed = true; settings.Notify(TextKey.SaveFailed); log.Error(exception, "Could not save DuckbillDock settings"); }
             }
@@ -328,7 +339,9 @@ public sealed class Plugin : IDalamudPlugin
 
     private void OnCommand(string command, string arguments)
     {
-        if (arguments.Trim().Equals("stop", StringComparison.OrdinalIgnoreCase))
+        if (arguments.Trim().Equals("changelog", StringComparison.OrdinalIgnoreCase))
+            _ = framework.Run(() => { lock (gate) { if (!disposed) changelog.Open(); } });
+        else if (arguments.Trim().Equals("stop", StringComparison.OrdinalIgnoreCase))
             _ = framework.Run(() => { lock (gate) { if (!disposed) StopRun(); } });
         else OpenSettings();
     }
@@ -348,7 +361,7 @@ public sealed class Plugin : IDalamudPlugin
         lock (gate)
         {
             if (disposed) return;
-            if (initialized && !readOnly && settings.Dirty && revision > 0)
+            if (initialized && !readOnly && (settings.Dirty && revision > 0 || changelogDirty))
             {
                 try { pluginInterface.SavePluginConfig(config); }
                 catch (Exception exception) { log.Error(exception, "Could not save pending DuckbillDock changes on unload"); }
