@@ -1,5 +1,12 @@
 # 검증 기록
 
+## 2026-12-13 · 0.1.0.2 공개 배포
+
+- 소스/태그 8fa7b63747c8bc9c46ab7f2551ec6441231c3eda에서 Release를 빌드/패키징했다. Debug/Release 잠금 빌드·실제 DLL 한영 271키·고정 참조·Core 독립성·매니페스트·512×512 RGBA 아이콘 일치·호스트 DLL 미동봉 검사 통과, 경고 0·오류 0. SDK/API/lock/참조는 유지했다.
+- [일반 Release](https://github.com/PlatyDuckbill/DuckbillDock/releases/tag/v0.1.0.2)의 ZIP은 331,971바이트/7개 런타임 항목이다. SHA256 1b205ac968c04ba7b5b34b4b8c6a365c7a0d7f697093b02165a9a27b91433ef3. GitHub 업로드 digest와 인증 없는 공개 다운로드 및 공개 .sha256이 일치한다. 다운로드 ZIP의 JSON 21필드/내부 DLL 0.1.0.2/API·태그 아이콘을 확인했고 다운로드한 실제 DLL로 GameDataProbe resources를 다시 통과했다.
+- 배포 객체 842faf9의 repo/release.json을 갱신한 뒤 공용 sync.ps1 및 -Check를 통과했다. [공용 Actions 49121195626](https://github.com/PlatyDuckbill/DuckbillRepo/actions/runs/49121195626) 성공, 첫 공용 반영 3853fc492dd2c0bf949bcebd12e3d03884d058b6의 고정 주소와 실제 main/pluginmaster.json 모두 인증 없는 HTTP 200/Dock 0.1.0.2 전체 21필드 원본 일치였다. 이 첫 반영에서 Dock 이외 항목은 이전과 같았다. 이후 별도 Fisher 배포가 반영된 공용 2cd732d를 fast-forward로 받고 실제 체크아웃의 -Check도 통과했다. 다른 개별 플러그인 소스/Release는 변경하지 않았다.
+- 기존 공용 설치 URL과 0.1.0.0/0.1.0.1 태그/첨부물을 유지했다. 자동 테스트/사용자 게임 환경 자동 설치/최종 UI·애니메이션·설정 변환과 세션 초기화의 전체 인게임 검증은 수행하지 않았다. 이 한계는 배포 안내와 내장 업데이트 내역에 명시했다.
+
 ## 2026-12-13 설정창 정리
 
 - 마지막 추가 변경으로 '세부 배치 설정' 접기 조건을 제거했다. 버튼 간격 슬라이더를 상시 제출하고 기존 ID/0–24px 범위/저장 동작을 유지한다. 변경 후 아래 Debug/Release 정규 검사를 다시 통과했다. 실제 인게임 배치는 미확인이다.
